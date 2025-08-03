@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joke Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fc466b, #3f5efb);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .joke-box {
+      background: #1c1c2e;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    #joke {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ffbb00;
+    }
+
+    @media (max-width: 500px) {
+      .joke-box {
+        padding: 20px;
+      }
+
+      #joke {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="joke-box">
+    <h1>😂 Random Joke Generator</h1>
+    <div id="joke">Click the button to get a joke!</div>
+    <button onclick="getJoke()">Get Joke</button>
+  </div>
+
+  <script>
+    function getJoke() {
+      fetch("https://official-joke-api.appspot.com/random_joke")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("joke").textContent = `${data.setup} — ${data.punchline}`;
+        })
+        .catch(() => {
+          document.getElementById("joke").textContent = "Couldn't fetch a joke. Please try again!";
+        });
+    }
+  </script>
+</body>
+</html>
